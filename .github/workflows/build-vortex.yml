@@ -35,7 +35,8 @@ jobs:
             echo "No se encontró el proyecto Android"
             exit 1
           fi
-          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          sed -i 's/import com\.yausername\.youtubedl_android\.FFmpeg/import com.yausername.ffmpeg.FFmpeg/' "$PROJECT_DIR/app/src/main/java/com/jonasstackcell/vortex/MainActivity.kt"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"          
 
       - name: Build APK
         run: gradle --no-daemon -p "$PROJECT_DIR" assembleDebug
